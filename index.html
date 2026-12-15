@@ -3,57 +3,93 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SPOT AI PRODUCTION | قريباً</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Montserrat:wght@500;700;800&display=swap" rel="stylesheet">
+  <title>SPOT AI PRODUCTION | قريبًا</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800&family=Montserrat:wght@600;800;900&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <!-- خلفية متحركة بالكامل بالـ CSS -->
-  <div class="ambient-bg">
-    <div class="cyber-grid"></div>
-    <div class="glow-orb orb-1"></div>
-    <div class="glow-orb orb-2"></div>
-    <div class="mouse-spotlight" id="spotlight"></div>
-  </div>
+  <div class="grid-bg"></div>
+  <div class="spotlight" id="spotlight"></div>
+  <div class="particles" id="particles"></div>
 
-  <main class="stage">
-    <!-- أيقونة التلفزيون (هوية البراند مرسومة بالكود) -->
-    <div class="tv-emblem" aria-hidden="true">
-      <div class="tv-antennas">
-        <span class="ant ant-left"></span>
-        <span class="ant ant-right"></span>
-      </div>
-      <div class="tv-body">
-        <div class="tv-screen">
-          <div class="scanlines"></div>
-          <span class="screen-signal">ON AIR</span>
-        </div>
-        <div class="tv-controls">
-          <span class="dial"></span>
-          <span class="dial"></span>
-          <span class="speaker-lines"></span>
-        </div>
-      </div>
+  <main class="container">
+    <!-- شارة البث المباشر -->
+    <div class="on-air-badge">
+      <span class="dot"></span>
+      <span>ON AIR</span>
     </div>
 
-    <!-- اللوجو -->
-    <header class="brand" dir="ltr">
-      <h2 class="brand-name">SPOT<span class="neon">AI</span></h2>
-      <p class="brand-tag">PRODUCTION</p>
-    </header>
+    <!-- اللوجو مرسوم بالكود SVG بدون أي صور خارجية -->
+    <div class="logo-wrapper">
+      <svg class="spot-logo" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" aria-label="SPOT AI Logo">
+        <defs>
+          <filter id="neon-glow" x="-30%" y="-30%" width="160%" height="160%">
+            <feGaussianBlur stdDeviation="8" result="blur" />
+            <feMerge>
+              <feMergeNode in="blur" />
+              <feMergeNode in="SourceGraphic" />
+            </feMerge>
+          </filter>
+        </defs>
+        <path
+          filter="url(#neon-glow)"
+          fill="#c4ff2b"
+          d="M 118 28
+             C 107 28, 100 35, 100 46
+             L 100 76
+             C 100 88, 86 92, 79 82
+             L 68 67
+             C 61 57, 47 56, 39 64
+             C 31 72, 32 86, 42 93
+             L 64 109
+             C 71 114, 73 122, 73 130
+             L 73 158
+             C 73 170, 81 178, 92 178
+             C 103 178, 111 170, 111 158
+             L 111 131
+             C 111 120, 124 115, 132 123
+             L 143 134
+             C 151 142, 165 141, 172 132
+             C 179 123, 177 109, 167 103
+             L 146 90
+             C 140 86, 136 79, 136 71
+             L 136 46
+             C 136 35, 129 28, 118 28 Z"
+        />
+      </svg>
+    </div>
 
-    <!-- شارة الحالة المتحركة -->
-    <div class="live-pill">
-      <span class="dot"></span>
+    <!-- اسم البراند -->
+    <h1 class="brand-title" dir="ltr">
+      <span class="neon-text">SPOT AI</span> PRODUCTION
+    </h1>
+
+    <!-- الرسالة الأساسية -->
+    <p class="subtitle">قريبًا موقع SPOT هيكون متاح</p>
+
+    <!-- شارة استمرار الإنتاج -->
+    <div class="status-pill">
+      <span class="pulse-ring"></span>
       <span>إنتاجنا شغال</span>
     </div>
 
-    <!-- الرسالة المختصرة -->
-    <h1 class="hero-title">
-      <span class="highlight">قريبًا موقع SPOT هيكون متاح</span>
-    </h1>
+    <!-- شريط التحميل التفاعلي -->
+    <div class="progress-box">
+      <div class="progress-label">
+        <span>COMING SOON</span>
+        <span class="sep">|</span>
+        <span>قريبًا</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill"></div>
+      </div>
+    </div>
+
+    <footer class="footer-note" dir="ltr">
+      Website Under Construction &bull; Stay Tuned
+    </footer>
   </main>
 
   <script src="script.js"></script>
